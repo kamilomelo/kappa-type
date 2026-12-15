@@ -39,9 +39,23 @@ The first milestone is infrastructure first: license review, source import, rena
 
 ## Quick Start
 
+On a fresh Arch Linux install, install Git, Python, pip and FontForge:
+
 ```bash
+sudo pacman -S --needed git python python-pip fontforge
+git clone https://github.com/kamilomelo/kappa-type.git
+cd kappa-type
 ./scripts/bootstrap.sh
-./scripts/build.sh
+```
+
+The published TTF/WOFF2 files in `fonts/` can be used without rebuilding.
+For a **full** rebuild, also get the [Nerd Fonts FontPatcher
+archive](https://github.com/ryanoasis/nerd-fonts/releases) (the script needs
+its accompanying files), extract it locally, and point `NERD_FONT_PATCHER`
+to its executable `font-patcher` before running:
+
+```bash
+NERD_FONT_PATCHER=/path/to/FontPatcher/font-patcher ./scripts/build.sh
 ```
 
 `bootstrap.sh` installs the Python build dependencies only. `build.sh` builds
@@ -257,4 +271,4 @@ Deferred redesign targets now live in:
 
 - Bookerly is not an upstream for `Kappa Text`; if used as a private visual reference, it must remain local and untracked.
 - `Kappa MonoNoNe` remains documented in `AGENTS.md` as an older idea, but the current repo state treats Nerd-patched `Kappa Mono` as the primary mono release because that matches the approved terminal use case.
-- Public contribution rules are summarized in [CONTRIBUTING.md](/home/kamilo/kDrive/KM-X%20Group/kappa-type/CONTRIBUTING.md).
+- Public contribution rules are summarized in [CONTRIBUTING.md](./CONTRIBUTING.md).
